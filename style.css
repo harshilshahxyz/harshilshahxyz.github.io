@@ -62,7 +62,8 @@ main:has(:is(.entry,.group):is(:hover,:focus-within) .dot[style*="1F8A4C"]){--ti
 main:has(:is(.entry,.group):is(:hover,:focus-within) .dot[style*="BE185D"]){--tint:#BE185D}
 main:has(:is(.entry,.group):is(:hover,:focus-within) .dot[style*="0B7F6F"]){--tint:#0B7F6F}
 main:has(:is(.entry,.group):is(:hover,:focus-within) .dot[style*="7C3AED"]){--tint:#7C3AED}
-main:has(:is(.entry,.group):is(:hover,:focus-within) .dot[style*="A65F00"]){--tint:#A65F00}
+main:has(:is(.entry,.group):is(:hover,:focus-within) .dot[style*="C2410C"]){--tint:#C2410C}
+main:has(:is(.entry,.group):is(:hover,:focus-within) .dot[style*="4D7C0F"]){--tint:#4D7C0F}
 main:has(:is(.entry,.group):is(:hover,:focus-within) .dot){--mark:var(--tint);--accent:var(--tint)}
 @media (prefers-color-scheme:dark){main:has(:is(.entry,.group):is(:hover,:focus-within) .dot){--accent:color-mix(in srgb,var(--tint) 55%,white);--mark:color-mix(in srgb,var(--tint) 75%,white)}}
 a,.tabs a{transition:color .25s ease,border-color .25s ease}
