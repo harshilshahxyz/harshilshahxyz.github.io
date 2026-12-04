@@ -13,7 +13,20 @@ Plain HTML and one stylesheet, with no build step. Each tab is its own page:
 | `reading.html` | Reading list |
 | `skills.html` | Skills |
 | `style.css` | Shared styles |
+| `favicon.svg`, `favicon.ico`, `apple-touch-icon.png` | Browser and home-screen icons |
+| `og.png` | Image shown when a link to the site is shared |
 
 To preview locally, run `python3 -m http.server` in this folder and open <http://localhost:8000>.
 
 When adding a page, add its tab to the `<nav>` in every HTML file.
+
+## Conventions
+
+- **Color tint.** A `<span class="dot" style="--c:#RRGGBB">` inside an entry (or inside a section with `class="group"`) tints the links and tab underline on hover. Each new color also needs a matching `--tint` line in `style.css`.
+- **Reading status.** To mark a book, wrap its title and add a tag:
+
+  ```html
+  <div class="meta"><h3><a href="…">Title</a></h3><span class="tag done">Finished</span></div>
+  ```
+
+  Use `class="tag"` without `done` for "Reading".

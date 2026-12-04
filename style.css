@@ -19,7 +19,14 @@ section{scroll-margin-top:16px}
 .tabs li{flex:1 1 auto}
 .tabs a{display:block;text-align:center;padding:14px 16px;border-bottom:3px solid transparent}
 .tabs a:hover{text-decoration:none;border-bottom-color:var(--line)}
-.tabs a[aria-current]{border-bottom-color:var(--mark)}
+.tabs a{position:relative}
+.tabs a[aria-current]::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:3px;background:var(--mark);transition:background-color .25s ease;view-transition-name:tab-underline}
+/* Moving between pages cross-fades the content and slides the underline to the new tab. */
+@media (prefers-reduced-motion:no-preference){
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.18s}
+::view-transition-group(tab-underline){animation-duration:.32s;animation-timing-function:cubic-bezier(.3,.7,.2,1)}
+}
 .intro{display:flex;flex-direction:column-reverse;gap:24px;align-items:center}
 .intro .text{min-width:0;display:flex;flex-direction:column;gap:16px;align-items:center;text-align:center}
 .intro p{max-width:62ch}
@@ -41,16 +48,23 @@ section{scroll-margin-top:16px}
 .entry ul{margin-top:6px;padding-left:24px;display:flex;flex-direction:column;gap:2px;max-width:76ch}
 .entry li::marker{color:var(--muted)}
 .more{text-align:center;margin-top:12px}
-/* Hovering or focusing an entry tints the links and the active tab with that entry's color. */
-main:has(.entry:is(:hover,:focus-within) .dot[style*="1434CB"]){--tint:#1434CB}
-main:has(.entry:is(:hover,:focus-within) .dot[style*="0180FB"]){--tint:#0180FB}
-main:has(.entry:is(:hover,:focus-within) .dot[style*="DF1C2F"]){--tint:#DF1C2F}
-main:has(.entry:is(:hover,:focus-within) .dot[style*="EB5729"]){--tint:#EB5729}
-main:has(.entry:is(:hover,:focus-within) .dot[style*="0478FF"]){--tint:#0478FF}
-main:has(.entry:is(:hover,:focus-within) .dot[style*="037BAF"]){--tint:#037BAF}
-main:has(.entry:is(:hover,:focus-within) .dot[style*="4F2683"]){--tint:#4F2683}
-main:has(.entry:is(:hover,:focus-within) .dot){--mark:var(--tint);--accent:var(--tint)}
-@media (prefers-color-scheme:dark){main:has(.entry:is(:hover,:focus-within) .dot){--accent:color-mix(in srgb,var(--tint) 55%,white);--mark:color-mix(in srgb,var(--tint) 75%,white)}}
+.tag{font:700 12px/1.6 var(--sans);letter-spacing:.04em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 9px;white-space:nowrap}
+.tag.done{color:var(--bg);background:var(--muted);border-color:var(--muted)}
+/* Hovering or focusing an entry (or a .group section) tints the links and the active tab with its dot color. */
+main:has(:is(.entry,.group):is(:hover,:focus-within) .dot[style*="1434CB"]){--tint:#1434CB}
+main:has(:is(.entry,.group):is(:hover,:focus-within) .dot[style*="0180FB"]){--tint:#0180FB}
+main:has(:is(.entry,.group):is(:hover,:focus-within) .dot[style*="DF1C2F"]){--tint:#DF1C2F}
+main:has(:is(.entry,.group):is(:hover,:focus-within) .dot[style*="EB5729"]){--tint:#EB5729}
+main:has(:is(.entry,.group):is(:hover,:focus-within) .dot[style*="0478FF"]){--tint:#0478FF}
+main:has(:is(.entry,.group):is(:hover,:focus-within) .dot[style*="037BAF"]){--tint:#037BAF}
+main:has(:is(.entry,.group):is(:hover,:focus-within) .dot[style*="4F2683"]){--tint:#4F2683}
+main:has(:is(.entry,.group):is(:hover,:focus-within) .dot[style*="1F8A4C"]){--tint:#1F8A4C}
+main:has(:is(.entry,.group):is(:hover,:focus-within) .dot[style*="BE185D"]){--tint:#BE185D}
+main:has(:is(.entry,.group):is(:hover,:focus-within) .dot[style*="0B7F6F"]){--tint:#0B7F6F}
+main:has(:is(.entry,.group):is(:hover,:focus-within) .dot[style*="7C3AED"]){--tint:#7C3AED}
+main:has(:is(.entry,.group):is(:hover,:focus-within) .dot[style*="A65F00"]){--tint:#A65F00}
+main:has(:is(.entry,.group):is(:hover,:focus-within) .dot){--mark:var(--tint);--accent:var(--tint)}
+@media (prefers-color-scheme:dark){main:has(:is(.entry,.group):is(:hover,:focus-within) .dot){--accent:color-mix(in srgb,var(--tint) 55%,white);--mark:color-mix(in srgb,var(--tint) 75%,white)}}
 a,.tabs a{transition:color .25s ease,border-color .25s ease}
 .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--c);margin-right:9px;vertical-align:middle;position:relative;top:-1px}
 
