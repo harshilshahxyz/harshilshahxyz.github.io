@@ -15,6 +15,7 @@ Plain HTML and one stylesheet, with no build step. Each tab is its own page:
 | `style.css` | Shared styles |
 | `favicon.svg`, `favicon.ico`, `apple-touch-icon.png` | Browser and home-screen icons |
 | `resume.pdf` | Résumé linked from the home page; replace the file to update it |
+| `img/` | Project previews and the VoGro icon |
 | `og.png` | Image shown when a link to the site is shared |
 
 To preview locally, run `python3 -m http.server` in this folder and open <http://localhost:8000>.
@@ -24,6 +25,7 @@ When adding a page, add its tab to the `<nav>` in every HTML file.
 ## Conventions
 
 - **Color tint.** A `<span class="dot" style="--c:#RRGGBB">` inside an entry (or inside a section with `class="group"`) tints the links and tab underline on hover. Each new color also needs a matching `--tint` line in `style.css`.
+- **Pictures.** Book covers load from Open Library and company icons from each company's site favicon; neither is stored here. If one fails to load, the colored tile or dot shows instead.
 - **Reading status.** To mark a book, wrap its title and add a tag:
 
   ```html
