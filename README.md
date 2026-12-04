@@ -14,6 +14,7 @@ Plain HTML and one stylesheet, with no build step. Each tab is its own page:
 | `skills.html` | Skills |
 | `style.css` | Shared styles |
 | `favicon.svg`, `favicon.ico`, `apple-touch-icon.png` | Browser and home-screen icons |
+| `resume.pdf` | Résumé linked from the home page; replace the file to update it |
 | `og.png` | Image shown when a link to the site is shared |
 
 To preview locally, run `python3 -m http.server` in this folder and open <http://localhost:8000>.
