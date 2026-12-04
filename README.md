@@ -33,3 +33,4 @@ When adding a page, add its tab to the `<nav>` in every HTML file.
   ```
 
   Use `class="tag"` without `done` for "Reading".
+- **Stylesheet version.** Pages load `style.css?v=N`. Bump `N` in every HTML file whenever `style.css` changes, so browsers don't pair new pages with an old cached stylesheet.
