@@ -82,6 +82,7 @@ main:has(:is(.entry,.group):is(:hover,:focus-within) .dot[style*="0B7F6F"]){--ti
 main:has(:is(.entry,.group):is(:hover,:focus-within) .dot[style*="7C3AED"]){--tint:#7C3AED}
 main:has(:is(.entry,.group):is(:hover,:focus-within) .dot[style*="C2410C"]){--tint:#C2410C}
 main:has(:is(.entry,.group):is(:hover,:focus-within) .dot[style*="4D7C0F"]){--tint:#4D7C0F}
+main:has(:is(.entry,.group):is(:hover,:focus-within) .dot[style*="2548E2"]){--tint:#2548E2}
 main:has(:is(.entry,.group):is(:hover,:focus-within) .dot){--mark:var(--tint);--accent:var(--tint)}
 @media (prefers-color-scheme:dark){main:has(:is(.entry,.group):is(:hover,:focus-within) .dot){--accent:color-mix(in srgb,var(--tint) 55%,white);--mark:color-mix(in srgb,var(--tint) 75%,white)}}
 a,.tabs a{transition:color .25s ease,border-color .25s ease}
